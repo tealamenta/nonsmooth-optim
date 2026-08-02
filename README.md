@@ -58,6 +58,16 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 
 Runs in seconds on CPU. All seeds fixed.
 
+## Tests
+
+The mathematical claims are pinned by unit tests (subgradient inequality,
+guaranteed convergence regimes, the exact Bolte–Pauwels failure values), run in
+CI on every push:
+
+```bash
+.venv/bin/pip install pytest && .venv/bin/python -m pytest tests/ -v
+```
+
 ## Layout
 
 ```
@@ -67,6 +77,7 @@ src/
 experiments/
   exp1_subgradient_vs_adaptive.py
   exp2_autodiff_spurious.py
+tests/           # mathematical property tests (14 tests, ~1s)
 results/         # figures + metrics (committed for convenience)
 ```
 
