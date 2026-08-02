@@ -1,0 +1,8 @@
+(a) zero function z(x) = relu(x) - relu(-x) - x  (z == 0, z' == 0)
+    autodiff returns -1.0 at x=0 (spurious; Clarke subdifferential = {0})
+    grid points with wrong autodiff value: 1 / 2002
+
+(b) identity f(x) = relu(x) - relu(-x)  (f' == 1, no critical point)
+    GD (x0=1, step=1) halts at x = 0.0 after 1 step, forever
+    autodiff grad there = 0.0, true derivative = 1
+    1e-12 perturbation escapes: next iterates [-0.999999999999, -1.999999999999]
